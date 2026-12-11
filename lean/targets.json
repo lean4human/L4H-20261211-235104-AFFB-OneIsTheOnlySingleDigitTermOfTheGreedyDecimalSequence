@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235104-AFFB-OneIsTheOnlySingleDigitTermOfTheGreedyDecimalSequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $D(x)$ be the decimal digit string of a positive integer $x$, written without leading zeros. The sequence A359482 starts with $a(1)=1$. For each integer $n\\ge 1$, let $a(n+1)$ be the least positive integer $y$ outside $\\{a(1),\\ldots,a(n)\\}$ for which $D(a(n)+y)$ occurs as a contiguous substring of the string formed by appending $D(y)$ to $D(a(n))$.\n\nProve that the initial $1$ is the only single-digit term. Equivalently, $a(1)=1$ and\n$$\n\\forall n\\in\\mathbb{N},\\quad n\\ge 2 \\implies a(n)\\ge 10.\n$$",
+          "title": "Is one the only single-digit term of OEIS A359482?",
+          "value": "The conjecture identifies the entire single-digit part of the sequence and suffices to answer its positive-integer permutation question."
+        },
+        "zh": {
+          "statement": "对正整数 $x$，记 $D(x)$ 为其无前导零的十进制数字串。数列 A359482 从 $a(1)=1$ 开始。对每个整数 $n\\ge 1$，令 $a(n+1)$ 为不属于 $\\{a(1),\\ldots,a(n)\\}$ 的最小正整数 $y$，要求 $D(a(n)+y)$ 是将 $D(y)$ 接在 $D(a(n))$ 后面所得数字串的一个连续子串。\n\n证明首项 $1$ 是唯一的一位数项。等价地，$a(1)=1$ 且\n$$\n\\forall n\\in\\mathbb{N},\\quad n\\ge 2 \\implies a(n)\\ge 10.\n$$",
+          "title": "OEIS A359482 中唯一的一位数项是首项一吗？",
+          "value": "这条猜想确定了数列中所有的一位数项，并足以回答该数列是否为正整数的一个排列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Maximilian F. Hasler"
+        ],
+        "locator": "OEIS entry A359482, Comments section, first part of the conjecture in Maximilian F. Hasler’s comment of July 3, 2023. The entry heading, offset, and examples specify the sequence.",
+        "path": "README.md",
+        "prior_credit": "Eric Angelini and Hans Havermann introduced the sequence. Maximilian F. Hasler proposed the conjecture. The September 29, 2026 follow-up credits Wenlin Zhang and Haobo Ma for an AI-assisted formal proof of the first part and reports Hasler’s own proof of the full conjecture.",
+        "revision": "1e04adbb0a8774fb3d00e51e204cace166d45cac",
+        "sha256": "6e81885e186468c4c1c670e96f8fa86f8e67d15ea8d1a0cec72d2bd2257f1cda"
+      },
+      "state": "preparing",
+      "target_digest": "0b89e4ff1de23624d18dac8c9e182a6607f9d13c14bccf32ed031a90e2d7a30c"
+    }
+  }
 }
