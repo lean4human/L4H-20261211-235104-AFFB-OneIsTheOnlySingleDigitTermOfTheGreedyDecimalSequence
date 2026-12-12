@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The explicit zero branch is outside the positive operands of the recurrence.",
+      "clause": "decimal-digits",
+      "conclusion": "This yields the usual decimal representation with no leading zeros.",
+      "definitions": "Reversing Mathlib's base-ten digit list puts the most significant digit first.",
+      "dependencies": "The definition uses Mathlib natural-number digits in base ten and list reversal.",
+      "hypotheses": "The source's digit rule is for positive integers, as are the operands and their sum.",
+      "nonvacuity": "The initial term is positive and each legal choice of successor remains positive.",
+      "quantifiers": "The definition applies to every positive operand and sum in every step.",
+      "scope_and_credit": "Angelini and Havermann's sequence heading and examples specify the decimal convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The substring can start at the beginning, as the source's example with eleven in one hundred ten shows.",
+      "clause": "substring-rule",
+      "conclusion": "The decimal digits of the arithmetic sum form an infix of the current digits followed by the candidate digits.",
+      "definitions": "The infix relation requires a contiguous block within the ordered concatenation.",
+      "dependencies": "The rule depends on ordinary addition, base-ten digits, ordered append and contiguous list infix.",
+      "hypotheses": "The surrounding minimum rule restricts candidates to positive unused integers.",
+      "nonvacuity": "The source's first adjacent pair is a legal example and the fixed upstream existence result supplies unbounded legal candidates.",
+      "quantifiers": "Each proposed successor at each step is tested against the current term.",
+      "scope_and_credit": "The OEIS heading and examples give this definition for Angelini and Havermann's sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index two reads the first updated state. Index zero is outside the source's one-based convention and the tail premise.",
+      "clause": "initial-index",
+      "conclusion": "The initial state yields the first value one and records it as used for all subsequent steps.",
+      "definitions": "The initial state pairs one with its singleton used set. The positive index reads the state after one fewer step.",
+      "dependencies": "The formal indexing uses natural recursion and natural-number subtraction to offset each index.",
+      "hypotheses": "The OEIS offset places the first index at one, and its prefix and first example give the first value.",
+      "nonvacuity": "The explicit initial state provides an actual term at the first index.",
+      "quantifiers": "Index one is fixed, and the state is defined at each natural count of successor steps.",
+      "scope_and_credit": "The offset and examples specify the indexing, and Hasler's signed sentence gives the first value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial singleton excludes the first value at the first step, and each step excludes the current term along with all earlier ones.",
+      "clause": "least-unused-successor",
+      "conclusion": "Each step is the least positive unused legal choice. Since every legal finite extension can continue, this agrees with lexicographic earliestness.",
+      "definitions": "The natural-number infimum gives the minimum among positive unused candidates satisfying the infix rule.",
+      "dependencies": "The natural-number minimum and finite-set update implement the upstream greedy characterization.",
+      "hypotheses": "The current value is positive and the used set is finite. The initial singleton is enlarged by one new choice in each step.",
+      "nonvacuity": "The fixed upstream result supplies legal successors above any finite bound for a positive current value, so the set of candidates is nonempty.",
+      "quantifiers": "For every positive sequence index the step considers all natural-number candidates and excludes every used value.",
+      "scope_and_credit": "The defining rule belongs to Angelini and Havermann's sequence, and the team Blueprint verifies the greedy characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound starts at index two and allows equality at ten, consistent with the second term in the source.",
+      "clause": "tail-bound",
+      "conclusion": "The first value is one and every later value is at least ten, so one is the unique single-digit term.",
+      "definitions": "A sequence value is the first component of its indexed greedy state. A positive integer is single-digit exactly when it is below ten.",
+      "dependencies": "The fixed tail theorem has this same premise and bound, while the initial equality follows by reduction of the initial state.",
+      "hypotheses": "The sole tail premise is that the index is at least two. The construction supplies positivity and the adjacency rule.",
+      "nonvacuity": "The recursion provides positive terms at all positive indices. The source gives ten at index two as the first instance.",
+      "quantifiers": "Every natural index from two onward is quantified. The first value is asserted separately at index one.",
+      "scope_and_credit": "This is the first part of Hasler's signed conjecture. Hasler's follow-up credits Zhang and Ma for its formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e782af1b455221385cb9d27281e58159f5bdd6a53868c044a37d20e816214910",
+  "repository": "lean4human/L4H-20261211-235104-AFFB-OneIsTheOnlySingleDigitTermOfTheGreedyDecimalSequence",
+  "reviewer_operation": "site-review-bSTUJI0tuwXwc-CJ8dUOf6py257jLjvK8eCIYypu_rk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed OEIS heading specifies the lexicographically earliest distinct positive sequence. The offset, prefix and examples give the first index, first value and concatenation direction. The first part of Hasler's signed 2023 comment singles out the initial one as its only single-digit term. The frozen manuscript and Lean target capture the digit rule, contiguous occurrence, least unused positive recursion, initial state and inclusive lower bound at every later index. The fixed statement on legal candidate existence and the greedy characterization identify that recursion with the OEIS sequence. The separate clause about two-digit multiples of ten has its own scope.",
+  "source_digest": "6e81885e186468c4c1c670e96f8fa86f8e67d15ea8d1a0cec72d2bd2257f1cda",
+  "target_id": "proposition"
+}

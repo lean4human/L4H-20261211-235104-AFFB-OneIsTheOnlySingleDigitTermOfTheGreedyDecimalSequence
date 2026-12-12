@@ -24,6 +24,30 @@
           "value": "这条猜想确定了数列中所有的一位数项，并足以回答该数列是否为正整数的一个排列。"
         }
       },
+      "review": {
+        "boundary_cases": "The first state contains one as both current and used. The tail starts at index two, at which ten is allowed. The initial state also serves at Lean index zero, which lies outside the OEIS indexing.",
+        "correspondence": {
+          "conclusion": "The first term equals one, and the value at every natural-number index at least two is at least ten. For positive decimal integers this gives exactly the asserted single-digit exclusion.",
+          "correspondence": "The original lexicographic rule agrees with the formal minimum because every finite legal extension can be continued. The team tail theorem gives the lower bound at exactly the stated indices, with the initial term supplied by the state definition.",
+          "definitions": "Use ordinary decimal digits, most significant first. A legal successor has its sum with the current term as a contiguous decimal block in the current term's digits followed by the candidate's digits. Maintain the current term and the finite set of terms seen so far.",
+          "hypotheses": "The recurrence begins at index one and chooses the least legal unused positive value. Positivity, distinctness and the order of concatenation are encoded in the construction.",
+          "reviewer": "site-review-bSTUJI0tuwXwc-CJ8dUOf6py257jLjvK8eCIYypu_rk",
+          "scope": "The target is the first part of Hasler's signed conjecture. The same comment gives a separate assertion on two-digit multiples of ten. The permutation question has an existing distinct record.",
+          "source_statement": "The OEIS heading and offset specify the sequence. The first part of Hasler's signed July 2023 comment says that its initial one is the only single-digit term."
+        },
+        "dependencies": "The formalization uses Mathlib natural-number digits, list infix, finite sets and natural-number infimum. The fixed team result verifies the matching greedy characterization and the full tail bound.",
+        "domains": "Indices and values are natural numbers, with indexing from one and positive values. All decimal strings and every used set at a finite step are finite.",
+        "evidence": {
+          "audit_sha256": "9658639f8100a5a6cf1f4ee14362d855fc518c83c66b8e87c06b78df4eeeff5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e782af1b455221385cb9d27281e58159f5bdd6a53868c044a37d20e816214910"
+        },
+        "nonvacuity": "The fixed source construction supplies legal successors beyond any finite bound for each positive current value, so some successor survives removal of the finite used set at every step.",
+        "preparer": "site-publication-1e04adbb0a8774fb3d00e51e204cace166d45cac",
+        "reviewer": "site-review-bSTUJI0tuwXwc-CJ8dUOf6py257jLjvK8eCIYypu_rk",
+        "source_sha256": "6e81885e186468c4c1c670e96f8fa86f8e67d15ea8d1a0cec72d2bd2257f1cda",
+        "target_digest": "0b89e4ff1de23624d18dac8c9e182a6607f9d13c14bccf32ed031a90e2d7a30c"
+      },
       "source": {
         "authors": [
           "Maximilian F. Hasler"
@@ -34,7 +58,7 @@
         "revision": "1e04adbb0a8774fb3d00e51e204cace166d45cac",
         "sha256": "6e81885e186468c4c1c670e96f8fa86f8e67d15ea8d1a0cec72d2bd2257f1cda"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b89e4ff1de23624d18dac8c9e182a6607f9d13c14bccf32ed031a90e2d7a30c"
     }
   }

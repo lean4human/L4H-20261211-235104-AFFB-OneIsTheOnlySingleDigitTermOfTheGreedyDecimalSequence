@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $D(x)$ be the decimal digit string of a positive integer $x$, written without leading zeros.",
+      "id": "decimal-digits",
+      "lean_fragment": "let digits : ℕ → List ℕ :=\n    fun x => if x = 0 then [0] else (Nat.digits 10 x).reverse",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$D(a(n)+y)$ occurs as a contiguous substring of the string formed by appending $D(y)$ to $D(a(n))$.",
+      "id": "substring-rule",
+      "lean_fragment": "let legal : ℕ → ℕ → Prop :=\n    fun x y => (digits (x + y)).IsInfix (digits x ++ digits y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence A359482 starts with $a(1)=1$.",
+      "id": "initial-index",
+      "lean_fragment": "let state : ℕ → ℕ × Finset ℕ :=\n    Nat.rec (motive := fun _ => ℕ × Finset ℕ) (1, {1}) (fun _ previous =>\n      let y := next previous.1 previous.2\n      (y, insert y previous.2))\n  let a : ℕ → ℕ := fun n => (state (n - 1)).1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $a(n+1)$ be the least positive integer $y$ outside $\\{a(1),\\ldots,a(n)\\}$",
+      "id": "least-unused-successor",
+      "lean_fragment": "let next : ℕ → Finset ℕ → ℕ :=\n    fun x used => sInf {y : ℕ | 0 < y ∧ y ∉ used ∧ legal x y}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the initial $1$ is the only single-digit term. Equivalently, $a(1)=1$ and\n$$\n\\forall n\\in\\mathbb{N},\\quad n\\ge 2 \\implies a(n)\\ge 10.\n$$",
+      "id": "tail-bound",
+      "lean_fragment": "a 1 = 1 ∧ ∀ n : ℕ, 2 ≤ n → 10 ≤ a n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1e04adbb0a8774fb3d00e51e204cace166d45cac",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target formalizes decimal substrings and the least positive unused choice using a state that stores the current term and all used terms. It asserts a first value of one and a lower bound of ten at every index from the second onward.",
+      "credit": "Eric Angelini and Hans Havermann introduced the sequence. Maximilian F. Hasler posed the single-digit conjecture in July 2023. In September 2026 he credited Wenlin Zhang and Haobo Ma with an AI-assisted formal proof of this part and reported his own proof of the full conjecture.",
+      "motivation": "Hasler's conjecture singles out the first term of the greedy decimal sequence in OEIS A359482. Excluding the remaining positive single-digit values gives a concrete obstruction to the sequence covering all positive integers.",
+      "statement": "Let $D(x)$ be the decimal digit string of a positive integer $x$, written without leading zeros. The sequence A359482 starts with $a(1)=1$. For each integer $n\\ge 1$, let $a(n+1)$ be the least positive integer $y$ outside $\\{a(1),\\ldots,a(n)\\}$ for which $D(a(n)+y)$ occurs as a contiguous substring of the string formed by appending $D(y)$ to $D(a(n))$.\n\nProve that the initial $1$ is the only single-digit term. Equivalently, $a(1)=1$ and\n$$\n\\forall n\\in\\mathbb{N},\\quad n\\ge 2 \\implies a(n)\\ge 10.\n$$",
+      "title": "Is one the only single-digit term of OEIS A359482?"
+    },
+    "zh": {
+      "contribution": "Lean 用状态记录当前项与所有已用项，按十进制连续子串条件选取最小的未用正整数。目标断言首项为一，且从第二项起每一项都至少为十。",
+      "credit": "Eric Angelini 和 Hans Havermann 提出了该数列。Maximilian F. Hasler 在二〇二三年七月提出一位数项猜想。他在二〇二六年九月将这一部分的人工智能辅助形式化证明归功于 Wenlin Zhang 和 Haobo Ma，并报告了自己对完整猜想的证明。",
+      "motivation": "Hasler 在整数数列在线百科全书条目 A359482 中提出了一位数项猜想。首项为一，此后排除所有一位数项即可指出该数列遗漏了哪些一位正整数。",
+      "statement": "对正整数 $x$，记 $D(x)$ 为其无前导零的十进制数字串。数列 A359482 从 $a(1)=1$ 开始。对每个整数 $n\\ge 1$，令 $a(n+1)$ 为不属于 $\\{a(1),\\ldots,a(n)\\}$ 的最小正整数 $y$，要求 $D(a(n)+y)$ 是将 $D(y)$ 接在 $D(a(n))$ 后面所得数字串的一个连续子串。\n\n证明首项 $1$ 是唯一的一位数项。等价地，$a(1)=1$ 且\n$$\n\\forall n\\in\\mathbb{N},\\quad n\\ge 2 \\implies a(n)\\ge 10.\n$$",
+      "title": "OEIS A359482 中唯一的一位数项是首项一吗？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235104-AFFB-OneIsTheOnlySingleDigitTermOfTheGreedyDecimalSequence",
+  "review_scope": {
+    "boundary_cases": "The first state contains one as both current and used. The tail starts at index two, at which ten is allowed. The initial state also serves at Lean index zero, which lies outside the OEIS indexing.",
+    "correspondence": {
+      "conclusion": "The first term equals one, and the value at every natural-number index at least two is at least ten. For positive decimal integers this gives exactly the asserted single-digit exclusion.",
+      "correspondence": "The original lexicographic rule agrees with the formal minimum because every finite legal extension can be continued. The team tail theorem gives the lower bound at exactly the stated indices, with the initial term supplied by the state definition.",
+      "definitions": "Use ordinary decimal digits, most significant first. A legal successor has its sum with the current term as a contiguous decimal block in the current term's digits followed by the candidate's digits. Maintain the current term and the finite set of terms seen so far.",
+      "hypotheses": "The recurrence begins at index one and chooses the least legal unused positive value. Positivity, distinctness and the order of concatenation are encoded in the construction.",
+      "reviewer": "site-review-bSTUJI0tuwXwc-CJ8dUOf6py257jLjvK8eCIYypu_rk",
+      "scope": "The target is the first part of Hasler's signed conjecture. The same comment gives a separate assertion on two-digit multiples of ten. The permutation question has an existing distinct record.",
+      "source_statement": "The OEIS heading and offset specify the sequence. The first part of Hasler's signed July 2023 comment says that its initial one is the only single-digit term."
+    },
+    "dependencies": "The formalization uses Mathlib natural-number digits, list infix, finite sets and natural-number infimum. The fixed team result verifies the matching greedy characterization and the full tail bound.",
+    "domains": "Indices and values are natural numbers, with indexing from one and positive values. All decimal strings and every used set at a finite step are finite.",
+    "nonvacuity": "The fixed source construction supplies legal successors beyond any finite bound for each positive current value, so some successor survives removal of the finite used set at every step.",
+    "preparer": "site-publication-1e04adbb0a8774fb3d00e51e204cace166d45cac",
+    "reviewer": "site-review-bSTUJI0tuwXwc-CJ8dUOf6py257jLjvK8eCIYypu_rk",
+    "source_sha256": "6e81885e186468c4c1c670e96f8fa86f8e67d15ea8d1a0cec72d2bd2257f1cda",
+    "target_digest": "0b89e4ff1de23624d18dac8c9e182a6607f9d13c14bccf32ed031a90e2d7a30c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Maximilian F. Hasler"
+    ],
+    "locator": "OEIS entry A359482, Comments section, first part of the conjecture in Maximilian F. Hasler’s comment of July 3, 2023. The entry heading, offset, and examples specify the sequence.",
+    "path": "README.md",
+    "prior_credit": "Eric Angelini and Hans Havermann introduced the sequence. Maximilian F. Hasler proposed the conjecture. The September 29, 2026 follow-up credits Wenlin Zhang and Haobo Ma for an AI-assisted formal proof of the first part and reports Hasler’s own proof of the full conjecture.",
+    "revision": "1e04adbb0a8774fb3d00e51e204cace166d45cac",
+    "sha256": "6e81885e186468c4c1c670e96f8fa86f8e67d15ea8d1a0cec72d2bd2257f1cda"
+  },
+  "source_digest": "6e81885e186468c4c1c670e96f8fa86f8e67d15ea8d1a0cec72d2bd2257f1cda",
+  "sources": {
+    "README.md": {
+      "sha256": "6e81885e186468c4c1c670e96f8fa86f8e67d15ea8d1a0cec72d2bd2257f1cda"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let digits : ℕ → List ℕ :=\n    fun x => if x = 0 then [0] else (Nat.digits 10 x).reverse\n  let legal : ℕ → ℕ → Prop :=\n    fun x y => (digits (x + y)).IsInfix (digits x ++ digits y)\n  let next : ℕ → Finset ℕ → ℕ :=\n    fun x used => sInf {y : ℕ | 0 < y ∧ y ∉ used ∧ legal x y}\n  let state : ℕ → ℕ × Finset ℕ :=\n    Nat.rec (motive := fun _ => ℕ × Finset ℕ) (1, {1}) (fun _ previous =>\n      let y := next previous.1 previous.2\n      (y, insert y previous.2))\n  let a : ℕ → ℕ := fun n => (state (n - 1)).1\n  a 1 = 1 ∧ ∀ n : ℕ, 2 ≤ n → 10 ≤ a n\n",
+    "state": "preparing",
+    "target_digest": "0b89e4ff1de23624d18dac8c9e182a6607f9d13c14bccf32ed031a90e2d7a30c"
+  },
+  "target_id": "proposition"
+}
